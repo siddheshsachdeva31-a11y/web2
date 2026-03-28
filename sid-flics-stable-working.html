@@ -1,0 +1,1202 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Sid Flics | Cinematic Portfolio</title>
+  <meta name="description" content="Sid Flics luxury photo and video portfolio, bookings, and travel schedule." />
+  <style>
+    :root {
+      --bg:#050505;
+      --panel:rgba(255,255,255,.03);
+      --text:#f5f1e8;
+      --muted:#d2c6b7;
+      --gold:#a67c52;
+      --border:rgba(166,124,82,.18);
+      --shadow:0 25px 70px rgba(0,0,0,.35);
+      --radius:28px;
+      --radius-lg:36px;
+      --max:1200px;
+    }
+    * { box-sizing: border-box; }
+    html { scroll-behavior: smooth; }
+    body {
+      margin: 0;
+      font-family: Inter, ui-sans-serif, system-ui, -apple-system, BlinkMacSystemFont, "Segoe UI", sans-serif;
+      background:
+        radial-gradient(circle at top right, rgba(166,124,82,.16), transparent 24%),
+        radial-gradient(circle at bottom left, rgba(255,255,255,.05), transparent 30%),
+        var(--bg);
+      color: var(--text);
+      overflow-x: hidden;
+    }
+    a { color: inherit; text-decoration: none; }
+    img, video { display:block; max-width:100%; }
+    .container { max-width: var(--max); margin: 0 auto; padding: 0 20px; }
+    .hero-wrap {
+      border-bottom: 1px solid rgba(166,124,82,.2);
+      position: relative;
+      overflow: hidden;
+    }
+    .grid-overlay {
+      position:absolute; inset:0;
+      opacity:.06;
+      background-image:
+        linear-gradient(rgba(255,255,255,.16) 1px, transparent 1px),
+        linear-gradient(90deg, rgba(255,255,255,.16) 1px, transparent 1px);
+      background-size: 40px 40px;
+      pointer-events:none;
+    }
+    .nav {
+      margin-top: 18px;
+      display:flex;
+      align-items:center;
+      justify-content:space-between;
+      gap:16px;
+      padding: 14px 16px;
+      border: 1px solid rgba(166,124,82,.25);
+      background: rgba(0,0,0,.4);
+      backdrop-filter: blur(14px);
+      border-radius: 999px;
+      position: sticky;
+      top: 12px;
+      z-index: 50;
+    }
+    .brand-top {
+      font-size: 18px;
+      font-weight: 700;
+      letter-spacing: .32em;
+      text-transform: uppercase;
+    }
+    .brand-sub {
+      margin-top: 4px;
+      font-size: 12px;
+      color: rgba(211,198,180,.72);
+    }
+    .nav-links {
+      display:flex;
+      align-items:center;
+      gap: 22px;
+      color: rgba(229,218,203,.82);
+      font-size: 14px;
+    }
+    .nav-links a:hover { color: var(--text); }
+    .btn-outline, .btn-gold {
+      display:inline-flex;
+      align-items:center;
+      justify-content:center;
+      gap:10px;
+      border-radius:999px;
+      padding: 14px 22px;
+      font-size:14px;
+      font-weight:600;
+      transition: .25s ease;
+    }
+    .btn-outline:hover, .btn-gold:hover { transform: translateY(-1px); }
+    .btn-gold {
+      background: var(--gold);
+      color: #000;
+      box-shadow: 0 12px 30px rgba(0,0,0,.25);
+    }
+    .btn-outline {
+      border: 1px solid rgba(166,124,82,.35);
+      color: var(--text);
+      background: transparent;
+    }
+    .btn-outline:hover { background: rgba(166,124,82,.08); }
+    .mobile-menu-btn {
+      display:none;
+      width:44px;height:44px;
+      border-radius:999px;
+      border:1px solid rgba(166,124,82,.25);
+      background: rgba(166,124,82,.1);
+      color: var(--text);
+      cursor:pointer;
+      font-size:18px;
+    }
+    .mobile-panel {
+      display:none;
+      margin-top:12px;
+      border:1px solid rgba(166,124,82,.2);
+      background: rgba(10,10,10,.95);
+      border-radius: 28px;
+      padding: 12px;
+      box-shadow: var(--shadow);
+    }
+    .mobile-panel.open { display:block; }
+    .mobile-panel a {
+      display:block;
+      padding:14px 16px;
+      border-radius:18px;
+      color:#ede2d4;
+      font-size:14px;
+    }
+    .mobile-panel a:hover { background: rgba(255,255,255,.03); }
+    .hero {
+      display:grid;
+      grid-template-columns: 1.1fr .9fr;
+      gap: 56px;
+      align-items:center;
+      padding: 72px 0 90px;
+      position: relative;
+      z-index: 1;
+    }
+    .eyebrow {
+      display:inline-flex;
+      padding: 10px 16px;
+      border-radius:999px;
+      border:1px solid rgba(166,124,82,.35);
+      background: rgba(166,124,82,.1);
+      color:#d8c3ab;
+      text-transform:uppercase;
+      letter-spacing:.24em;
+      font-size:11px;
+      margin-bottom: 20px;
+    }
+    h1 {
+      margin:0;
+      font-size: clamp(42px, 7vw, 78px);
+      line-height: 1.02;
+      font-weight: 700;
+      letter-spacing: -.03em;
+      max-width: 760px;
+    }
+    .hero p {
+      margin: 18px 0 0;
+      max-width: 700px;
+      color: rgba(209,196,179,.78);
+      line-height: 1.8;
+      font-size: 18px;
+    }
+    .hero-actions {
+      display:flex;
+      gap:14px;
+      flex-wrap:wrap;
+      margin-top: 30px;
+    }
+    .stat-grid {
+      display:grid;
+      grid-template-columns: repeat(3,1fr);
+      gap:16px;
+      margin-top: 34px;
+      max-width: 620px;
+    }
+    .card, .stat, .travel-card, .testimonial, .form-wrap, .portfolio-card, .service-card {
+      background: var(--panel);
+      border:1px solid var(--border);
+      box-shadow: var(--shadow);
+    }
+    .stat {
+      border-radius: 28px;
+      padding: 22px;
+      transform: translateY(18px);
+      opacity: 0;
+      animation: riseIn .75s ease forwards;
+    }
+    .stat:nth-child(2) { animation-delay: .08s; }
+    .stat:nth-child(3) { animation-delay: .16s; }
+    .stat strong {
+      display:block;
+      font-size: 28px;
+      color:#f8f3ea;
+      margin-bottom: 6px;
+    }
+    .stat span {
+      color: rgba(205,191,174,.62);
+      font-size: 14px;
+    }
+    .hero-visual {
+      position: relative;
+    }
+    .hero-glow {
+      position:absolute;
+      width:120px;height:120px;
+      border-radius:999px;
+      background: rgba(166,124,82,.2);
+      filter: blur(30px);
+      top:-22px; left:-22px;
+      z-index:0;
+      animation: pulseGlow 6s ease-in-out infinite;
+    }
+    .hero-card {
+      position: relative;
+      overflow:hidden;
+      border-radius: var(--radius-lg);
+      z-index:1;
+    }
+    .hero-media-shell {
+      position: relative;
+      height: 620px;
+      overflow: hidden;
+      background: #000;
+    }
+    .hero-media-shell video {
+      width:100%;
+      height:100%;
+      object-fit: cover;
+      transform: scale(1.04);
+      animation: slowZoomVideo 18s ease-in-out infinite alternate;
+    }
+    .hero-gradient {
+      position:absolute; inset:0;
+      background:
+        linear-gradient(to top, rgba(0,0,0,.84), rgba(0,0,0,.28), transparent 58%),
+        linear-gradient(to right, rgba(0,0,0,.20), transparent 55%);
+      z-index:3;
+      pointer-events:none;
+    }
+    .cinematic-vignette {
+      position:absolute; inset:0;
+      box-shadow: inset 0 0 160px rgba(0,0,0,.55);
+      z-index:3;
+      pointer-events:none;
+    }
+    .floating-chip {
+      position:absolute;
+      left: 20px; bottom: 20px;
+      z-index:4;
+      display:inline-flex;
+      align-items:center;
+      gap:8px;
+      padding:10px 14px;
+      border-radius:999px;
+      border:1px solid rgba(255,255,255,.12);
+      background: rgba(0,0,0,.45);
+      backdrop-filter: blur(10px);
+      font-size:12px;
+      color:#f3e7d8;
+      animation: floatChip 4s ease-in-out infinite;
+    }
+    .hero-bottom {
+      border-top:1px solid rgba(166,124,82,.15);
+      background: rgba(0,0,0,.4);
+      padding: 22px;
+    }
+    .hero-bottom-top {
+      display:flex;
+      justify-content:space-between;
+      align-items:center;
+      gap:18px;
+    }
+    .hero-bottom p {
+      margin: 0;
+      color: rgba(198,180,159,.55);
+      font-size: 12px;
+      letter-spacing:.24em;
+      text-transform: uppercase;
+    }
+    .hero-bottom h3 {
+      margin: 10px 0 0;
+      font-size: 28px;
+      font-weight: 600;
+    }
+    .chip {
+      display:inline-flex;
+      padding:12px 16px;
+      border-radius: 18px;
+      border:1px solid rgba(166,124,82,.2);
+      background: rgba(166,124,82,.1);
+      color:#eadfce;
+      font-size:14px;
+      white-space:nowrap;
+    }
+    .reveal {
+      opacity: 0;
+      transform: translateY(26px);
+      transition: opacity .7s ease, transform .7s ease;
+    }
+    .reveal.visible {
+      opacity: 1;
+      transform: translateY(0);
+    }
+    section { padding: 80px 0; }
+    .section-head {
+      display:flex;
+      justify-content:space-between;
+      align-items:end;
+      gap:20px;
+      margin-bottom: 28px;
+      flex-wrap:wrap;
+    }
+    .section-kicker {
+      font-size: 12px;
+      text-transform: uppercase;
+      letter-spacing:.24em;
+      color: rgba(195,178,159,.55);
+      margin-bottom: 10px;
+    }
+    h2 {
+      margin: 0;
+      font-size: clamp(32px, 4vw, 48px);
+      font-weight: 700;
+      line-height: 1.08;
+    }
+    .section-note {
+      max-width: 520px;
+      color: rgba(205,191,174,.6);
+      font-size: 14px;
+      line-height: 1.7;
+    }
+    .services-grid {
+      display:grid;
+      grid-template-columns: repeat(4, 1fr);
+      gap:16px;
+    }
+    .service-card {
+      border-radius: 28px;
+      padding: 20px;
+      font-size: 15px;
+      color:#eee5d8;
+      font-weight: 600;
+    }
+    .portfolio-grid {
+      display:grid;
+      grid-template-columns: repeat(4, 1fr);
+      gap:20px;
+    }
+    .portfolio-card {
+      overflow:hidden;
+      border-radius: 32px;
+      transition: transform .35s ease, box-shadow .35s ease, border-color .35s ease;
+    }
+    .portfolio-card:hover {
+      transform: translateY(-6px);
+      border-color: rgba(166,124,82,.34);
+      box-shadow: 0 32px 80px rgba(0,0,0,.45);
+    }
+    .portfolio-card img,
+    .portfolio-card video {
+      width:100%;
+      height:320px;
+      object-fit:cover;
+      transition: transform .7s ease;
+      display:block;
+    }
+    .portfolio-card:hover img,
+    .portfolio-card:hover video { transform: scale(1.07); }
+    .portfolio-media {
+      position: relative;
+      overflow: hidden;
+      background: #000;
+    }
+    .portfolio-media::after {
+      content:"";
+      position:absolute;
+      inset:0;
+      background: linear-gradient(to top, rgba(0,0,0,.15), transparent 45%);
+      pointer-events:none;
+    }
+    .portfolio-body {
+      padding: 22px;
+    }
+    .label {
+      display:inline-flex;
+      margin-bottom: 12px;
+      padding: 8px 12px;
+      border-radius:999px;
+      border:1px solid rgba(166,124,82,.25);
+      background: rgba(166,124,82,.1);
+      color:#d9c6af;
+      text-transform:uppercase;
+      letter-spacing:.22em;
+      font-size:11px;
+    }
+    .portfolio-body h3 {
+      margin:0;
+      font-size: 28px;
+      font-weight: 600;
+    }
+    .portfolio-body p {
+      margin: 12px 0 0;
+      color: rgba(210,198,183,.7);
+      font-size: 14px;
+      line-height: 1.9;
+    }
+    .travel-grid {
+      display:grid;
+      grid-template-columns: repeat(2, 1fr);
+      gap:20px;
+    }
+    .travel-card {
+  position: relative;
+  display: flex;
+  flex-direction: column;
+  justify-content: space-between;
+      border-radius: 32px;
+      padding: 24px;
+      transition: transform .35s ease, border-color .35s ease;
+    }
+    .travel-card:hover {
+      transform: translateY(-4px);
+      border-color: rgba(166,124,82,.3);
+    }
+    .travel-top {
+      display:flex;
+      justify-content:space-between;
+      align-items:center;
+      gap:16px;
+      flex-wrap:wrap;
+    }
+    .travel-date {
+      font-size:12px;
+      text-transform:uppercase;
+      letter-spacing:.22em;
+      color: rgba(200,183,163,.55);
+    }
+    .travel-card h3 {
+      margin:10px 0 0;
+      font-size: 30px;
+      font-weight: 600;
+    }
+    .travel-card p {
+      margin:14px 0 0;
+      color: rgba(210,198,183,.7);
+      font-size: 14px;
+      line-height:1.9;
+    }
+    .badge {
+      display:inline-flex;
+      padding:10px 14px;
+      border-radius:999px;
+      border:1px solid rgba(166,124,82,.25);
+      background: rgba(166,124,82,.1);
+      color:#eadbc9;
+      text-transform:uppercase;
+      letter-spacing:.18em;
+      font-size:11px;
+      white-space:nowrap;
+    }
+    .testimonials-wrap {
+      border-radius: 32px;
+      padding: 28px;
+    }
+    .testimonial-grid {
+      display:grid;
+      grid-template-columns: repeat(3, 1fr);
+      gap:20px;
+    }
+    .testimonial {
+      border-radius: 28px;
+      padding: 24px;
+      background: rgba(0,0,0,.25);
+    }
+    .testimonial p {
+      margin:0;
+      color: rgba(231,221,207,.82);
+      line-height: 1.9;
+    }
+    .testimonial span {
+      display:block;
+      margin-top:18px;
+      color: rgba(186,168,146,.5);
+      text-transform:uppercase;
+      letter-spacing:.18em;
+      font-size:12px;
+    }
+    .book-grid {
+      display:grid;
+      grid-template-columns: .9fr 1.1fr;
+      gap:30px;
+      align-items:start;
+    }
+    .book-copy p {
+      max-width: 520px;
+      color: rgba(210,198,183,.72);
+      line-height:1.8;
+    }
+    .book-list {
+      margin-top: 24px;
+      display:grid;
+      gap:14px;
+      color: rgba(210,198,183,.68);
+      font-size: 14px;
+    }
+    .form-wrap {
+      border-radius: 32px;
+      padding: 24px;
+    }
+    form {
+      display:grid;
+      gap:16px;
+    }
+    .two-col {
+      display:grid;
+      grid-template-columns: repeat(2, 1fr);
+      gap:16px;
+    }
+    input, textarea, select {
+      width:100%;
+      border:1px solid rgba(166,124,82,.16);
+      background: rgba(0,0,0,.35);
+      border-radius: 18px;
+      color: var(--text);
+      padding: 14px 16px;
+      font: inherit;
+      outline:none;
+      transition: border-color .25s ease, box-shadow .25s ease, background .25s ease;
+    }
+    input:focus, textarea:focus, select:focus {
+      border-color: rgba(166,124,82,.45);
+      box-shadow: 0 0 0 4px rgba(166,124,82,.08);
+      background: rgba(0,0,0,.45);
+    }
+    input, select { min-height: 48px; }
+    textarea { min-height: 150px; resize: vertical; }
+    input::placeholder, textarea::placeholder { color: rgba(187,169,149,.4); }
+    footer {
+      border-top:1px solid rgba(166,124,82,.15);
+      padding: 28px 0 40px;
+    }
+    .footer-inner {
+      display:flex;
+      justify-content:space-between;
+      gap:18px;
+      align-items:center;
+      flex-wrap:wrap;
+    }
+    .footer-title {
+      text-transform: uppercase;
+      letter-spacing:.28em;
+      color: rgba(195,178,159,.55);
+      font-size:12px;
+    }
+    .footer-copy {
+      margin-top: 10px;
+      color: rgba(210,198,183,.68);
+      font-size:14px;
+    }
+    .footer-links {
+      display:flex;
+      gap:14px;
+      flex-wrap:wrap;
+      color: rgba(216,204,188,.72);
+      font-size:14px;
+    }
+    .sticky-book {
+      display:none;
+      position: fixed;
+      left: 16px; right: 16px; bottom: 16px;
+      z-index: 60;
+    }
+    @keyframes slowZoomVideo {
+      0% { transform: scale(1.03) translateX(0px) translateY(0px); }
+      100% { transform: scale(1.1) translateX(-6px) translateY(-4px); }
+    }
+    @keyframes pulseGlow {
+      0%,100% { transform: scale(1); opacity:.8; }
+      50% { transform: scale(1.15); opacity:1; }
+    }
+    @keyframes floatChip {
+      0%,100% { transform: translateY(0px); }
+      50% { transform: translateY(-6px); }
+    }
+    @keyframes riseIn {
+      to { opacity: 1; transform: translateY(0); }
+    }
+    @media (max-width: 1100px) {
+      .portfolio-grid { grid-template-columns: repeat(2,1fr); }
+      .services-grid { grid-template-columns: repeat(2,1fr); }
+      .hero { grid-template-columns: 1fr; }
+      .book-grid { grid-template-columns: 1fr; }
+    }
+    @media (max-width: 780px) {
+      .nav-links { display:none; }
+      .mobile-menu-btn { display:inline-flex; }
+      .hero { padding: 48px 0 70px; gap:28px; }
+      .hero p { font-size:16px; }
+      .stat-grid { grid-template-columns:1fr; max-width:none; }
+      .hero-media-shell { height: 440px; }
+      .hero-bottom-top { flex-direction:column; align-items:flex-start; }
+      .services-grid,
+      .portfolio-grid,
+      .travel-grid,
+      .testimonial-grid,
+      .two-col { grid-template-columns: 1fr; }
+      section { padding: 64px 0; }
+      .sticky-book { display:block; }
+      body { padding-bottom: 82px; }
+      .brand-top { font-size: 15px; }
+      .brand-sub { font-size: 10px; }
+      .hero-bottom h3, .travel-card h3, .portfolio-body h3 { font-size: 24px; }
+    }
+  
+.next-stop-card{
+  border-color: rgba(166,124,82,.55) !important;
+  box-shadow: 0 30px 90px rgba(0,0,0,.5), 0 0 0 1px rgba(166,124,82,.18) inset !important;
+  background:
+    radial-gradient(circle at top right, rgba(166,124,82,.18), transparent 32%),
+    rgba(255,255,255,.04) !important;
+}
+.next-stop-badge{
+  display:inline-flex;
+  align-items:center;
+  gap:8px;
+  padding:8px 12px;
+  border-radius:999px;
+  border:1px solid rgba(166,124,82,.45);
+  background: rgba(166,124,82,.14);
+  color:#f3dfc4;
+  font-size:11px;
+  text-transform:uppercase;
+  letter-spacing:.18em;
+  margin-bottom:12px;
+}
+.booking-note{
+  margin-top:10px;
+  font-size:12px;
+  color:rgba(210,198,183,.62);
+}
+.travel-card .btn-gold{
+  box-shadow: 0 10px 24px rgba(0,0,0,.28);
+}
+.travel-card-inner{
+  padding-bottom:64px;
+}
+.travel-card a.maps-link:hover{
+  color:#f3dfc4 !important;
+  text-decoration: underline !important;
+}
+.travel-intro-banner{
+  margin: 0 0 24px;
+  border:1px solid rgba(166,124,82,.24);
+  background:
+    linear-gradient(90deg, rgba(166,124,82,.14), rgba(255,255,255,.03));
+  border-radius:24px;
+  padding:16px 18px;
+  color:rgba(245,241,232,.88);
+  display:flex;
+  justify-content:space-between;
+  gap:18px;
+  align-items:center;
+  flex-wrap:wrap;
+}
+.travel-intro-banner strong{
+  color:#fff;
+}
+.travel-intro-banner span{
+  color:rgba(210,198,183,.7);
+  font-size:14px;
+}
+@media (max-width: 780px){
+  .travel-card-inner{
+    padding-bottom:72px;
+  }
+  .travel-intro-banner{
+    border-radius:20px;
+    padding:14px 16px;
+  }
+}
+
+
+.travel-card p{
+  margin:14px 0 0;
+  color: rgba(210,198,183,.7);
+  font-size: 14px;
+  line-height:1.9;
+}
+
+
+#events-map{
+  height: 520px;
+  width: 100%;
+  border-radius: 32px;
+  border:1px solid rgba(166,124,82,.18);
+  overflow: hidden;
+  box-shadow: 0 25px 70px rgba(0,0,0,.35);
+}
+.map-section-note{
+  max-width: 760px;
+  color: rgba(210,198,183,.72);
+  line-height: 1.8;
+  margin-top: 12px;
+}
+.leaflet-popup-content-wrapper,
+.leaflet-popup-tip{
+  background:#0f0f0f;
+  color:#f5f1e8;
+  border:1px solid rgba(166,124,82,.22);
+}
+.map-popup{
+  min-width: 210px;
+}
+.map-popup .popup-kicker{
+  color: rgba(210,198,183,.62);
+  font-size: 11px;
+  text-transform: uppercase;
+  letter-spacing: .18em;
+  margin-bottom: 6px;
+}
+.map-popup .popup-title{
+  font-size: 16px;
+  font-weight: 700;
+  margin-bottom: 6px;
+}
+.map-popup .popup-date{
+  color: rgba(210,198,183,.8);
+  font-size: 13px;
+  margin-bottom: 10px;
+}
+.map-popup a{
+  color:#f3dfc4;
+  text-decoration:none;
+  font-size: 13px;
+  font-weight: 600;
+}
+.map-popup a:hover{
+  text-decoration: underline;
+}
+@media (max-width: 780px){
+  #events-map{ height: 420px; border-radius: 24px; }
+}
+
+
+/* Stable polish */
+.container{max-width:1240px;}
+.portfolio-card,.travel-card,.form-wrap,.testimonials-wrap{
+  box-shadow:0 24px 60px rgba(0,0,0,.32);
+}
+.btn-gold,.btn-outline{
+  transition:transform .2s ease, opacity .2s ease;
+}
+.btn-gold:hover,.btn-outline:hover{
+  transform:translateY(-2px);
+}
+.travel-card{
+  min-height:240px;
+}
+@media (max-width:780px){
+  .travel-card{min-height:0;}
+}
+
+</style>
+
+<link
+  rel="stylesheet"
+  href="https://unpkg.com/leaflet@1.9.4/dist/leaflet.css"
+  integrity="sha256-p4NxAoJBhIIN+hmNHrzRCf9tD/miZyoHS5obTRR9BMY="
+  crossorigin=""
+/>
+
+</head>
+<body>
+  <div class="hero-wrap">
+    <div class="grid-overlay"></div>
+    <div class="container">
+      <nav class="nav">
+        <div>
+          <div class="brand-top">Sid Flics</div>
+          <div class="brand-sub">Luxury Photo · Video · Travel Bookings</div>
+        </div>
+        <div class="nav-links">
+          <a href="#portfolio">Portfolio</a>
+          <a href="#services">Services</a>
+          <a href="#travel">Travel</a>
+          <a href="#book">Book</a>
+          <a class="btn-outline" href="https://www.instagram.com/sid.flics/" target="_blank" rel="noreferrer">Instagram</a>
+        </div>
+        <button class="mobile-menu-btn" id="menuBtn">☰</button>
+      </nav>
+
+      <div class="mobile-panel" id="mobilePanel">
+        <a href="#portfolio">Portfolio</a>
+        <a href="#services">Services</a>
+        <a href="#travel">Travel</a>
+        <a href="#book">Book</a>
+        <a class="btn-gold" style="margin-top:8px;" href="https://www.instagram.com/sid.flics/" target="_blank" rel="noreferrer">Visit Instagram</a>
+      </div>
+
+      <div class="hero">
+        <div class="reveal visible">
+          <div class="eyebrow">NYC · NJ · Available for Travel</div>
+          <h1>Premium visuals for clients that want their work to feel undeniable.</h1>
+          <p>
+            Sid Flics creates dark, cinematic photo and video for automotive builds, private clients, live events,
+            and brands that want a sharper, richer, luxury look.
+          </p>
+          <div class="hero-actions">
+            <a class="btn-gold" href="#book">Book a Shoot →</a>
+            <a class="btn-outline" href="#portfolio">View Portfolio →</a>
+          </div>
+          <div class="stat-grid">
+            <div class="stat">
+              <strong>Luxury</strong>
+              <span>Visual identity</span>
+            </div>
+            <div class="stat">
+              <strong>Travel</strong>
+              <span>Booking ready</span>
+            </div>
+            <div class="stat">
+              <strong>Auto + Brand</strong>
+              <span>Core focus</span>
+            </div>
+          </div>
+        </div>
+
+        <div class="hero-visual reveal visible">
+          <div class="hero-glow"></div>
+          <div class="hero-card card">
+            <div class="hero-media-shell">
+              <video id="heroVideo" autoplay muted loop playsinline preload="metadata">
+                <source src="RiversideTrailer_1.mp4" type="video/mp4">
+              </video>
+              <div class="hero-gradient"></div>
+              <div class="cinematic-vignette"></div>
+              <div class="floating-chip">▶ Cinematic Coverage</div>
+            </div>
+            <div class="hero-bottom">
+              <div class="hero-bottom-top">
+                <div>
+                  <p>Current focus</p>
+                  <h3>Automotive, events, portraits, and branded visuals</h3>
+                </div>
+                <div class="chip">Sony A7IV</div>
+              </div>
+            </div>
+          </div>
+        </div>
+      </div>
+    </div>
+  </div>
+
+  <section id="services" class="reveal">
+    <div class="container">
+      <div class="section-head">
+        <div>
+          <div class="section-kicker">Services</div>
+          <h2>Built for a premium client experience</h2>
+        </div>
+        <div class="section-note">
+          Clean process, polished delivery, and visuals designed to feel intentional from the first frame to the final export.
+        </div>
+      </div>
+      <div class="services-grid">
+        <div class="service-card">Editorial Photography</div>
+        <div class="service-card">Luxury Videography</div>
+        <div class="service-card">Rolling Shots</div>
+        <div class="service-card">Event Coverage</div>
+        <div class="service-card">Brand Campaigns</div>
+        <div class="service-card">Portrait Sessions</div>
+        <div class="service-card">Post Production</div>
+        <div class="service-card">Creative Direction</div>
+      </div>
+    </div>
+  </section>
+
+  <section id="portfolio" class="reveal" style="padding-top: 8px;">
+    <div class="container">
+      <div class="section-head">
+        <div>
+          <div class="section-kicker">Portfolio</div>
+          <h2>Selected work</h2>
+        </div>
+        <div class="section-note">
+          Replace these placeholders with your real reels, vertical clips, photos, and highlight covers for the full Sid Flics experience.
+        </div>
+      </div>
+
+      <div class="portfolio-grid">
+        <article class="portfolio-card">
+          <div class="portfolio-media">
+            <video autoplay muted loop playsinline preload="metadata">
+              <source src="AlyssaVideo.mp4" type="video/mp4">
+            </video>
+          </div>
+          <div class="portfolio-body">
+            <div class="label">Video</div>
+            <h3>Night Work</h3>
+            <p>Luxury-grade automotive imagery with deep contrast, refined detail, and editorial framing.</p>
+          </div>
+        </article>
+
+        <article class="portfolio-card">
+          <div class="portfolio-media">
+            <img src="https://images.unsplash.com/photo-1517048676732-d65bc937f952?auto=format&fit=crop&w=1200&q=80" alt="Private Event Films">
+          </div>
+          <div class="portfolio-body">
+            <div class="label">Video</div>
+            <h3>Private Event Films</h3>
+            <p>Cinematic recaps designed to feel exclusive, immersive, and elevated from start to finish.</p>
+          </div>
+        </article>
+
+        <article class="portfolio-card">
+          <div class="portfolio-media">
+            <img src="https://images.unsplash.com/photo-1492691527719-9d1e07e534b4?auto=format&fit=crop&w=1200&q=80" alt="Signature Portraits">
+          </div>
+          <div class="portfolio-body">
+            <div class="label">Photo</div>
+            <h3>Signature Portraits</h3>
+            <p>Sophisticated portrait work with clean styling, intentional light, and polished finishing.</p>
+          </div>
+        </article>
+
+        <article class="portfolio-card">
+          <div class="portfolio-media">
+            <video autoplay muted loop playsinline preload="metadata">
+              <source src="Final 4_nyx3_1.mp4" type="video/mp4">
+            </video>
+          </div>
+          <div class="portfolio-body">
+            <div class="label">Video</div>
+            <h3>Luxury Brand Content</h3>
+            <p>Premium visual campaigns for product launches, activations, and high-end social storytelling.</p>
+          </div>
+        </article>
+      </div>
+    </div>
+  </section>
+
+  
+  <section id="map" class="reveal">
+    <div class="container">
+      <div class="section-head">
+        <div>
+          <div class="section-kicker">Event map</div>
+          <h2>See where I’m headed</h2>
+        </div>
+        <div class="section-note">
+          Tap a pin to see the event, then jump straight to that stop in the schedule section below.
+        </div>
+      </div>
+      <p class="map-section-note">
+        This map uses approximate city or venue coordinates for your current route. The popups match the schedule cards so people can explore your stops visually and book the city they care about.
+      </p>
+      <div id="events-map"></div>
+    </div>
+  </section>
+
+<section id="travel" class="reveal">
+    <div class="container">
+      <div class="section-head">
+        <div>
+          <div class="section-kicker">Travel schedule</div>
+          <h2>Where I’m going next</h2>
+        </div>
+        <div class="section-note">
+          Current travel schedule for shows, events, and booking windows.
+        </div>
+      </div>
+      <div class="travel-intro-banner"><strong>Booking while I’m on the road.</strong><span>Pick the city, tap the venue, then lock in through the booking form before that stop fills up.</span></div>
+      <div class="travel-grid">
+        <div class="travel-card next-stop-card" id="event-1"><div class="travel-card-inner"><div class="next-stop-badge">Next stop • booking now</div><div class="travel-top"><div><div class="travel-date">4/3–5</div><h3>Slammedenuff: North Carolina</h3><div style='margin-top:10px;font-size:13px;padding-left:10px;border-left:2px solid rgba(166,124,82,.4);color:rgba(210,198,183,.75);'>📍 <a href="https://maps.google.com/?q=Cabarrus+Arena+Concord+NC" target="_blank" class="maps-link" style="color:inherit;text-decoration:none;">Cabarrus Arena & Event Center<br>Concord, NC</a></div></div><div class="badge">Confirmed</div></div><p>Show 4 ✅</p><div class="booking-note">Limited booking window while I’m in town.</div><a href="#book" class="btn-gold" style="position:absolute;bottom:16px;right:16px;">Book While I’m Here →</a></div></div>
+        <div class="travel-card" id="event-2"><div class="travel-card-inner"><div class="travel-top"><div><div class="travel-date">4/9–15</div><h3>Slammedenuff: SoCal</h3><div style='margin-top:10px;font-size:13px;padding-left:10px;border-left:2px solid rgba(166,124,82,.4);color:rgba(210,198,183,.75);'>📍 <a href="https://maps.google.com/?q=Ontario+Convention+Center+CA" target="_blank" class="maps-link" style="color:inherit;text-decoration:none;">Ontario Convention Center<br>Ontario, CA</a></div></div><div class="badge">Confirmed</div></div><p>Show 12 ✅</p><div class="booking-note">Limited booking window while I’m in town.</div><a href="#book" class="btn-gold" style="position:absolute;bottom:16px;right:16px;">Book While I’m Here →</a></div></div>
+        <div class="travel-card" id="event-3"><div class="travel-card-inner"><div class="travel-top"><div><div class="travel-date">4/15–20</div><h3>Slammedenuff: Nashville OTG</h3><div style='margin-top:10px;font-size:13px;padding-left:10px;border-left:2px solid rgba(166,124,82,.4);color:rgba(210,198,183,.75);'>📍 <a href="https://maps.google.com/?q=Nashville+Superspeedway" target="_blank" class="maps-link" style="color:inherit;text-decoration:none;">Nashville Superspeedway<br>Lebanon, TN</a></div></div><div class="badge">Confirmed</div></div><p>Show 18 ✅</p><div class="booking-note">Limited booking window while I’m in town.</div><a href="#book" class="btn-gold" style="position:absolute;bottom:16px;right:16px;">Book While I’m Here →</a></div></div>
+        <div class="travel-card" id="event-4"><div class="travel-card-inner"><div class="travel-top"><div><div class="travel-date">4/22–26</div><h3>Fuel Fest: Dallas Fort Worth</h3></div><div class="badge">Tentative</div></div><p>Show 25 ⚠️</p><div class="booking-note">Limited booking window while I’m in town.</div><a href="#book" class="btn-gold" style="position:absolute;bottom:16px;right:16px;">Book While I’m Here →</a></div></div>
+        <div class="travel-card" id="event-5"><div class="travel-card-inner"><div class="travel-top"><div><div class="travel-date">5/2</div><h3>Throtl Throwdown: Maple Grove</h3></div><div class="badge">Tentative</div></div><p>Single-day appearance ⚠️</p><div class="booking-note">Limited booking window while I’m in town.</div><a href="#book" class="btn-gold" style="position:absolute;bottom:16px;right:16px;">Book While I’m Here →</a></div></div>
+        <div class="travel-card" id="event-6"><div class="travel-card-inner"><div class="travel-top"><div><div class="travel-date">5/2–4</div><h3>Slammedenuff: Ohio</h3><div style='margin-top:10px;font-size:13px;padding-left:10px;border-left:2px solid rgba(166,124,82,.4);color:rgba(210,198,183,.75);'>📍 <a href="https://maps.google.com/?q=Ohio+Expo+Center" target="_blank" class="maps-link" style="color:inherit;text-decoration:none;">Ohio Expo Center<br>Columbus, OH</a></div></div><div class="badge">Confirmed</div></div><p>Show 3 ✅</p><div class="booking-note">Limited booking window while I’m in town.</div><a href="#book" class="btn-gold" style="position:absolute;bottom:16px;right:16px;">Book While I’m Here →</a></div></div>
+        <div class="travel-card" id="event-7"><div class="travel-card-inner"><div class="travel-top"><div><div class="travel-date">5/6–12</div><h3>GridLife: Road Atlanta</h3></div><div class="badge">Tentative</div></div><p>Show 7–9 ⚠️</p><div class="booking-note">Limited booking window while I’m in town.</div><a href="#book" class="btn-gold" style="position:absolute;bottom:16px;right:16px;">Book While I’m Here →</a></div></div>
+        <div class="travel-card" id="event-8"><div class="travel-card-inner"><div class="travel-top"><div><div class="travel-date">5/14–19</div><h3>Slammedenuff: Destin</h3><div style='margin-top:10px;font-size:13px;padding-left:10px;border-left:2px solid rgba(166,124,82,.4);color:rgba(210,198,183,.75);'>📍 <a href="https://maps.google.com/?q=Destin+Fort+Walton+Convention+Center" target="_blank" class="maps-link" style="color:inherit;text-decoration:none;">Destin-Fort Walton Beach Convention Center<br>Destin, FL</a></div></div><div class="badge">Confirmed</div></div><p>Show 16–17 ✅</p><div class="booking-note">Limited booking window while I’m in town.</div><a href="#book" class="btn-gold" style="position:absolute;bottom:16px;right:16px;">Book While I’m Here →</a></div></div>
+        <div class="travel-card" id="event-9"><div class="travel-card-inner"><div class="travel-top"><div><div class="travel-date">5/28–30</div><h3>Slammedenuff: Branson</h3><div style='margin-top:10px;font-size:13px;padding-left:10px;border-left:2px solid rgba(166,124,82,.4);color:rgba(210,198,183,.75);'>📍 <a href="https://maps.google.com/?q=Branson+Convention+Center" target="_blank" class="maps-link" style="color:inherit;text-decoration:none;">Branson Convention Center<br>Branson, MO</a></div></div><div class="badge">Confirmed</div></div><p>Show 30 ✅</p><div class="booking-note">Limited booking window while I’m in town.</div><a href="#book" class="btn-gold" style="position:absolute;bottom:16px;right:16px;">Book While I’m Here →</a></div></div>
+        <div class="travel-card" id="event-10"><div class="travel-card-inner"><div class="travel-top"><div><div class="travel-date">5/31–6/3</div><h3>Peaked: Motor Mall Colorado</h3><div style='margin-top:10px;font-size:13px;padding-left:10px;border-left:2px solid rgba(166,124,82,.4);color:rgba(210,198,183,.75);'>📍 <a href="https://maps.google.com/?q=215+E+Foothills+Pkwy+Fort+Collins+CO+80525" target="_blank" class="maps-link" style="color:inherit;text-decoration:none;">215 E Foothills Pkwy<br>Fort Collins, CO 80525</a></div></div><div class="badge">Confirmed</div></div><p>Show 31 ✅</p><div class="booking-note">Limited booking window while I’m in town.</div><a href="#book" class="btn-gold" style="position:absolute;bottom:16px;right:16px;">Book While I’m Here →</a></div></div>
+        <div class="travel-card" id="event-11"><div class="travel-card-inner"><div class="travel-top"><div><div class="travel-date">6/3–8</div><h3>Cali Creaming: Bakersfield</h3></div><div class="badge">Tentative</div></div><p>Show 6 ⚠️</p><div class="booking-note">Limited booking window while I’m in town.</div><a href="#book" class="btn-gold" style="position:absolute;bottom:16px;right:16px;">Book While I’m Here →</a></div></div>
+        <div class="travel-card" id="event-12"><div class="travel-card-inner"><div class="travel-top"><div><div class="travel-date">6/11</div><h3>Scrapefest MMXXVI: Utah</h3><div style='margin-top:10px;font-size:13px;padding-left:10px;border-left:2px solid rgba(166,124,82,.4);color:rgba(210,198,183,.75);'>📍 <a href="https://maps.google.com/?q=25+North+Sports+Park+Drive+Farmington+UT+84025" target="_blank" class="maps-link" style="color:inherit;text-decoration:none;">Western Sports Park<br>25 North Sports Park Drive<br>Farmington, UT 84025</a></div></div><div class="badge">Confirmed</div></div><p>Show 14 ✅</p><div class="booking-note">Limited booking window while I’m in town.</div><a href="#book" class="btn-gold" style="position:absolute;bottom:16px;right:16px;">Book While I’m Here →</a></div></div>
+        <div class="travel-card" id="event-13"><div class="travel-card-inner"><div class="travel-top"><div><div class="travel-date">6/25–27</div><h3>Cali Creaming: Seattle</h3></div><div class="badge">Tentative</div></div><p>Show 27 ⚠️</p><div class="booking-note">Limited booking window while I’m in town.</div><a href="#book" class="btn-gold" style="position:absolute;bottom:16px;right:16px;">Book While I’m Here →</a></div></div>
+        <div class="travel-card" id="event-14"><div class="travel-card-inner"><div class="travel-top"><div><div class="travel-date">6/25–30</div><h3>Wekfest: San Jose, CA</h3></div><div class="badge">Tentative</div></div><p>Show 28 ⚠️</p><div class="booking-note">Limited booking window while I’m in town.</div><a href="#book" class="btn-gold" style="position:absolute;bottom:16px;right:16px;">Book While I’m Here →</a></div></div>
+        <div class="travel-card" id="event-15"><div class="travel-card-inner"><div class="travel-top"><div><div class="travel-date">7/17–19</div><h3>Fuel Fest: Chicago</h3></div><div class="badge">Tentative</div></div><p>Show 18 ⚠️</p><div class="booking-note">Limited booking window while I’m in town.</div><a href="#book" class="btn-gold" style="position:absolute;bottom:16px;right:16px;">Book While I’m Here →</a></div></div>
+        <div class="travel-card" id="event-16"><div class="travel-card-inner"><div class="travel-top"><div><div class="travel-date">7/23–27</div><h3>GridLife: At The Glen NY</h3></div><div class="badge">Tentative</div></div><p>Show 24–26 ⚠️</p><div class="booking-note">Limited booking window while I’m in town.</div><a href="#book" class="btn-gold" style="position:absolute;bottom:16px;right:16px;">Book While I’m Here →</a></div></div>
+        <div class="travel-card" id="event-17"><div class="travel-card-inner"><div class="travel-top"><div><div class="travel-date">7/25</div><h3>Static Struggle: Static Nights at Hickory NC</h3></div><div class="badge">Tentative</div></div><p>Single-day appearance ⚠️</p><div class="booking-note">Limited booking window while I’m in town.</div><a href="#book" class="btn-gold" style="position:absolute;bottom:16px;right:16px;">Book While I’m Here →</a></div></div>
+        <div class="travel-card" id="event-18"><div class="travel-card-inner"><div class="travel-top"><div><div class="travel-date">7/25–26</div><h3>Cali Creaming: New Jersey</h3></div><div class="badge">Tentative</div></div><p>Show 26 ⚠️</p><div class="booking-note">Limited booking window while I’m in town.</div><a href="#book" class="btn-gold" style="position:absolute;bottom:16px;right:16px;">Book While I’m Here →</a></div></div>
+        <div class="travel-card" id="event-19"><div class="travel-card-inner"><div class="travel-top"><div><div class="travel-date">7/30–8/3</div><h3>Showdown In The Valley: North Carolina</h3></div><div class="badge">Confirmed</div></div><p>Show 7/31–8/2 ✅</p><div class="booking-note">Limited booking window while I’m in town.</div><a href="#book" class="btn-gold" style="position:absolute;bottom:16px;right:16px;">Book While I’m Here →</a></div></div>
+        <div class="travel-card" id="event-20"><div class="travel-card-inner"><div class="travel-top"><div><div class="travel-date">8/14–16</div><h3>The Kickback: Deep Creek</h3></div><div class="badge">Confirmed</div></div><p>Show 15 ✅</p><div class="booking-note">Limited booking window while I’m in town.</div><a href="#book" class="btn-gold" style="position:absolute;bottom:16px;right:16px;">Book While I’m Here →</a></div></div>
+        <div class="travel-card" id="event-21"><div class="travel-card-inner"><div class="travel-top"><div><div class="travel-date">8/20–24</div><h3>GridLife: Circuit Legends CT</h3></div><div class="badge">Tentative</div></div><p>Show 21–23 ⚠️</p><div class="booking-note">Limited booking window while I’m in town.</div><a href="#book" class="btn-gold" style="position:absolute;bottom:16px;right:16px;">Book While I’m Here →</a></div></div>
+        <div class="travel-card" id="event-22"><div class="travel-card-inner"><div class="travel-top"><div><div class="travel-date">8/28–30</div><h3>Vaded: Street Circuit Ohio</h3></div><div class="badge">Tentative</div></div><p>Show 29 ⚠️</p><div class="booking-note">Limited booking window while I’m in town.</div><a href="#book" class="btn-gold" style="position:absolute;bottom:16px;right:16px;">Book While I’m Here →</a></div></div>
+        <div class="travel-card" id="event-23"><div class="travel-card-inner"><div class="travel-top"><div><div class="travel-date">9/3–8</div><h3>Wekfest: Chicago, IL</h3></div><div class="badge">Tentative</div></div><p>Show 6 ⚠️</p><div class="booking-note">Limited booking window while I’m in town.</div><a href="#book" class="btn-gold" style="position:absolute;bottom:16px;right:16px;">Book While I’m Here →</a></div></div>
+        <div class="travel-card"><div class="travel-card-inner"><div class="travel-top"><div><div class="travel-date">9/16–22</div><h3>GridLife: Laguna Festival</h3></div><div class="badge">Tentative</div></div><p>Show 18–20 ⚠️</p><div class="booking-note">Limited booking window while I’m in town.</div><a href="#book" class="btn-gold" style="position:absolute;bottom:16px;right:16px;">Book While I’m Here →</a></div></div>
+        <div class="travel-card"><div class="travel-card-inner"><div class="travel-top"><div><div class="travel-date">10/3–4</div><h3>Static Struggle: Static Dayz at Dominion</h3></div><div class="badge">Tentative</div></div><p>Weekend appearance ⚠️</p><div class="booking-note">Limited booking window while I’m in town.</div><a href="#book" class="btn-gold" style="position:absolute;bottom:16px;right:16px;">Book While I’m Here →</a></div></div>
+      </div>
+    </div>
+  </section>
+
+  <section class="reveal" style="padding-top: 8px;">
+    <div class="container">
+      <div class="testimonials-wrap card">
+        <div class="section-kicker">Experience</div>
+        <h2 style="max-width:760px;">A polished client experience from inquiry to delivery</h2>
+        <div class="testimonial-grid" style="margin-top:28px;">
+          <div class="testimonial">
+            <p>“Sid delivered visuals that felt expensive, intentional, and instantly usable across our campaign.”</p>
+            <span>Brand Client</span>
+          </div>
+          <div class="testimonial">
+            <p>“The work carried the energy of the event but still felt polished, exclusive, and premium.”</p>
+            <span>Event Organizer</span>
+          </div>
+          <div class="testimonial">
+            <p>“Everything came back looking cinematic, elegant, and far above what I expected.”</p>
+            <span>Private Client</span>
+          </div>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <section id="book" class="reveal">
+    <div class="container">
+      <div class="book-grid">
+        <div class="book-copy">
+          <div class="section-kicker">Bookings</div>
+          <h2>Inquire for your next shoot</h2>
+          <p>
+            Built to collect the details you actually need: city, date, budget, project type, and the overall vision.
+          </p>
+          <div class="book-list">
+            <div>• Automotive, portraits, events, and brand campaigns</div>
+            <div>• Travel bookings welcomed</div>
+            <div>• Ideal for social launches, vendor visuals, and elevated personal content</div>
+          </div>
+        </div>
+
+        <div class="form-wrap">
+          <form action="mailto:your-email@example.com" method="post" enctype="text/plain">
+            <div class="two-col">
+              <input type="text" name="name" placeholder="Your name">
+              <input type="email" name="email" placeholder="Email">
+            </div>
+            <div class="two-col">
+              <input type="text" name="location" placeholder="City / State">
+              <input type="text" name="date" placeholder="Preferred date">
+            </div>
+            <div class="two-col">
+              <select name="project_type">
+                <option>Project type</option>
+                <option>Photography</option>
+                <option>Videography</option>
+                <option>Photo + Video</option>
+                <option>Event Coverage</option>
+                <option>Brand Content</option>
+              </select>
+              <input type="text" name="budget" placeholder="Budget range">
+            </div>
+            <textarea name="details" placeholder="Tell me about the vision, timeframe, and whether you already have a location in mind."></textarea>
+            <button class="btn-gold" type="submit">Send Booking Inquiry →</button>
+          </form>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <div class="sticky-book">
+    <a class="btn-gold" style="width:100%;" href="#book">Book Now →</a>
+  </div>
+
+  <footer>
+    <div class="container">
+      <div class="footer-inner">
+        <div>
+          <div class="footer-title">Sid Flics</div>
+          <div class="footer-copy">Luxury photo and video coverage based in NYC / NJ.</div>
+        </div>
+        <div class="footer-links">
+          <a href="https://www.instagram.com/sid.flics/" target="_blank" rel="noreferrer">Instagram</a>
+          <a href="#portfolio">Portfolio</a>
+          <a href="#travel">Travel Schedule</a>
+          <a href="#book">Bookings</a>
+        </div>
+      </div>
+    </div>
+  </footer>
+
+  <script>
+    const menuBtn = document.getElementById('menuBtn');
+    const mobilePanel = document.getElementById('mobilePanel');
+
+    menuBtn.addEventListener('click', () => {
+      mobilePanel.classList.toggle('open');
+      menuBtn.textContent = mobilePanel.classList.contains('open') ? '✕' : '☰';
+    });
+
+    mobilePanel.querySelectorAll('a').forEach(link => {
+      link.addEventListener('click', () => {
+        mobilePanel.classList.remove('open');
+        menuBtn.textContent = '☰';
+      });
+    });
+
+    const reveals = document.querySelectorAll('.reveal');
+    const observer = new IntersectionObserver((entries) => {
+      entries.forEach(entry => {
+        if (entry.isIntersecting) {
+          entry.target.classList.add('visible');
+        }
+      });
+    }, { threshold: 0.12 });
+    reveals.forEach(el => observer.observe(el));
+
+    document.querySelectorAll('video').forEach(video => {
+      video.play().catch(() => {});
+    });
+  </script>
+
+<script
+  src="https://unpkg.com/leaflet@1.9.4/dist/leaflet.js"
+  integrity="sha256-20nQCchB9co0qIjJZRGuk2/Z9VM+kNiyxNV1lvTlZBo="
+  crossorigin=""
+></script>
+<script>
+  const map = L.map('events-map', { scrollWheelZoom: false }).setView([37.9, -95.5], 4);
+
+  L.tileLayer('https://{s}.tile.openstreetmap.org/{z}/{x}/{y}.png', {
+    maxZoom: 18,
+    attribution: '&copy; OpenStreetMap'
+  }).addTo(map);
+
+  const goldIcon = L.divIcon({
+    className: 'custom-pin',
+    html: '<div style="width:16px;height:16px;border-radius:999px;background:#a67c52;border:2px solid #f5f1e8;box-shadow:0 0 0 6px rgba(166,124,82,.18);"></div>',
+    iconSize: [16,16],
+    iconAnchor: [8,8]
+  });
+
+  const events = [
+    { id:'event-1', title:'Slammedenuff: North Carolina', date:'4/3–5', coords:[35.4088, -80.6094] },
+    { id:'event-2', title:'Slammedenuff: SoCal', date:'4/9–15', coords:[34.0658, -117.6089] },
+    { id:'event-3', title:'Slammedenuff: Nashville OTG', date:'4/15–20', coords:[36.0460, -86.4096] },
+    { id:'event-4', title:'Fuel Fest: Dallas Fort Worth', date:'4/22–26', coords:[32.7767, -96.7970] },
+    { id:'event-5', title:'Throtl Throwdown: Maple Grove', date:'5/2', coords:[40.2806, -75.9458] },
+    { id:'event-6', title:'Slammedenuff: Ohio', date:'5/2–4', coords:[39.9970, -82.9988] },
+    { id:'event-7', title:'GridLife: Road Atlanta', date:'5/6–12', coords:[34.1528, -83.8175] },
+    { id:'event-8', title:'Slammedenuff: Destin', date:'5/14–19', coords:[30.3935, -86.4958] },
+    { id:'event-9', title:'Slammedenuff: Branson', date:'5/28–30', coords:[36.6437, -93.2185] },
+    { id:'event-10', title:'Peaked: Motor Mall Colorado', date:'5/31–6/3', coords:[40.5596, -105.0408] },
+    { id:'event-11', title:'Cali Creaming: Bakersfield', date:'6/3–8', coords:[35.3733, -119.0187] },
+    { id:'event-12', title:'Scrapefest MMXXVI: Utah', date:'6/11', coords:[41.0047, -111.8953] },
+    { id:'event-13', title:'Cali Creaming: Seattle', date:'6/25–27', coords:[47.6062, -122.3321] },
+    { id:'event-14', title:'Wekfest: San Jose, CA', date:'6/25–30', coords:[37.3382, -121.8863] },
+    { id:'event-15', title:'Fuel Fest: Chicago', date:'7/17–19', coords:[41.8781, -87.6298] },
+    { id:'event-16', title:'GridLife: At The Glen NY', date:'7/23–27', coords:[42.3364, -76.9272] },
+    { id:'event-17', title:'Static Struggle: Hickory NC', date:'7/25', coords:[35.7345, -81.3445] },
+    { id:'event-18', title:'Cali Creaming: New Jersey', date:'7/25–26', coords:[40.0583, -74.4057] },
+    { id:'event-19', title:'Showdown In The Valley: North Carolina', date:'7/30–8/3', coords:[35.7796, -78.6382] },
+    { id:'event-20', title:'The Kickback: Deep Creek', date:'8/14–16', coords:[39.5115, -79.3170] },
+    { id:'event-21', title:'GridLife: Circuit Legends CT', date:'8/20–24', coords:[41.6032, -73.0877] },
+    { id:'event-22', title:'Vaded: Street Circuit Ohio', date:'8/28–30', coords:[39.9612, -82.9988] },
+    { id:'event-23', title:'Wekfest: Chicago, IL', date:'9/3–8', coords:[41.8781, -87.6298] },
+    { id:'event-24', title:'GridLife: Laguna Festival', date:'9/16–22', coords:[36.5843, -121.7531] },
+    { id:'event-25', title:'Static Struggle: Dominion', date:'10/3–4', coords:[37.8561, -77.5130] }
+  ];
+
+  const bounds = [];
+  events.forEach((event) => {
+    const marker = L.marker(event.coords, { icon: goldIcon }).addTo(map);
+    bounds.push(event.coords);
+    marker.bindPopup(
+      `<div class="map-popup">
+        <div class="popup-kicker">Travel stop</div>
+        <div class="popup-title">${event.title}</div>
+        <div class="popup-date">${event.date}</div>
+        <a href="#${event.id}" onclick="setTimeout(() => {
+          const target = document.getElementById('${event.id}');
+          if (target) target.scrollIntoView({ behavior: 'smooth', block: 'center' });
+        }, 50)">Jump to schedule →</a>
+      </div>`
+    );
+  });
+
+  if (bounds.length) {
+    map.fitBounds(bounds, { padding: [40, 40] });
+  }
+</script>
+
+</body>
+</html>
